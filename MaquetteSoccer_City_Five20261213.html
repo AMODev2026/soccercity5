@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer City Five — Terrain 5v5 Intérieur & Académie | Saint-Jean-sur-Richelieu</title>
+    <meta name="description" content="Votre terrain de soccer intérieur 5v5 à Saint-Jean-sur-Richelieu. Gazon synthétique 5G dernière génération, éclairage LED, Académie jeunesse 5-13 ans et réservation en ligne en moins de 60 secondes.">
+
+    <!-- Google Fonts: Barlow Condensed (Titres athlétiques dynamiques) & Plus Jakarta Sans (Lisibilité UI moderne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Barlow Condensed"', 'sans-serif'],
+                    },
+                    colors: {
+                        navyDeep: '#061024',
+                        navyMid: '#0A1935',
+                        royal: {
+                            DEFAULT: '#0D3B8E',
+                            card: '#10254D',
+                            light: '#164BB0'
+                        },
+                        cyanElec: {
+                            DEFAULT: '#00A8FF',
+                            bright: '#29C5FF',
+                            dark: '#0284C7'
+                        },
+                        gold: {
+                            DEFAULT: '#FACC15',
+                            hover: '#FDE047'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #061024;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(6, 16, 36, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .stadium-glow {
+            background-image:
+                radial-gradient(circle at 80% 18%, rgba(41, 197, 255, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 12% 78%, rgba(13, 59, 142, 0.5) 0%, transparent 52%),
+                linear-gradient(145deg, #061024 0%, #0A1935 55%, #061024 100%);
+        }
+
+        .grid-overlay {
+            background-size: 42px 42px;
+            background-image:
+                linear-gradient(to right, rgba(41, 197, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(41, 197, 255, 0.04) 1px, transparent 1px);
+        }
+
+        .btn-cyan-glow {
+            box-shadow: 0 0 24px rgba(0, 168, 255, 0.38);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-cyan-glow:hover {
+            box-shadow: 0 0 34px rgba(41, 197, 255, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold-glow {
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.35);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-gold-glow:hover {
+            box-shadow: 0 0 32px rgba(250, 204, 21, 0.58);
+            transform: translateY(-1px);
+        }
+
+        /* Accordion FAQ fluide */
+        .faq-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s ease-out;
+        }
+        .faq-item.open .faq-body {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: #29C5FF;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #061024;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0D3B8E;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00A8FF;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyanElec selection:text-navyDeep pb-24 md:pb-0">
+
+    <!-- ==================== 1. HEADER FIXE MINIMALISTE ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-cyanElec/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Gauche : Logo vectoriel officiel SOCCER CITY FIVE -->
+            <a href="#" class="flex items-center gap-3 group shrink-0" aria-label="Accueil Soccer City Five">
+                <div class="w-11 h-11 rounded-xl bg-royal-card border border-cyanElec/45 flex items-center justify-center p-1.5 shadow-lg group-hover:border-cyanElec-bright transition-colors">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Lignes de vitesse cyan -->
+                        <path d="M5 19H21M2 28H17M7 37H22" stroke="#00A8FF" stroke-width="3.6" stroke-linecap="round"/>
+                        <!-- Joueur stylisé en mouvement formant un 5 -->
+                        <circle cx="43" cy="11" r="5" fill="#29C5FF"/>
+                        <path d="M27 21H47L41 31H31L26 42H42C45.5 42 47.5 44.5 46 48L42 55H25" stroke="#29C5FF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Ballon -->
+                        <circle cx="52" cy="52" r="6.5" fill="#00A8FF" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <circle cx="52" cy="52" r="2.2" fill="#061024"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-black italic text-2xl sm:text-[26px] tracking-tight text-white uppercase">
+                        SOCCER
+                    </span>
+                    <span class="font-display font-black italic text-sm sm:text-base tracking-wider text-cyanElec-bright uppercase -mt-1">
+                        CITY FIVE
+                    </span>
+                </div>
+            </a>
+
+            <!-- Centre : 4 liens de navigation épurés -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-200">
+                <a href="#terrains-tarifs" class="hover:text-cyanElec-bright transition-colors">Terrains & Tarifs</a>
+                <a href="#academie" class="hover:text-cyanElec-bright transition-colors">Académie 5v5</a>
+                <a href="#evenements" class="hover:text-cyanElec-bright transition-colors">Événements</a>
+                <a href="#infos-contact" class="hover:text-cyanElec-bright transition-colors">Infos & Contact</a>
+            </nav>
+
+            <!-- Droite : Connexion discrète + CTA Principal Réserver -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="openLoginModal()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:text-white hover:bg-royal-card transition-colors cursor-pointer">
+                    <i data-lucide="user-circle" class="w-4 h-4 text-cyanElec-bright"></i>
+                    <span>Connexion</span>
+                </button>
+
+                <button type="button" onclick="openBookingModal()" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-hover text-navyDeep font-display font-black italic uppercase tracking-wide text-base sm:text-lg px-4 sm:px-6 py-2.5 rounded-xl btn-gold-glow cursor-pointer">
+                    <i data-lucide="calendar-check" class="w-4 h-4 stroke-[2.5]"></i>
+                    <span>Réserver un terrain</span>
+                </button>
+
+                <!-- Bouton Menu Mobile -->
+                <button type="button" onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-xl bg-royal-card border border-cyanElec/30 text-white hover:border-cyanElec-bright cursor-pointer" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-navyMid border-b border-cyanElec/25 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#terrains-tarifs" onclick="toggleMobileDrawer()" class="block px-4 py-3 rounded-xl text-white hover:bg-royal-card font-semibold">Terrains & Tarifs</a>
+            <a href="#academie" onclick="toggleMobileDrawer()" class="block px-4 py-3 rounded-xl text-white hover:bg-royal-card font-semibold">Académie 5v5</a>
+            <a href="#evenements" onclick="toggleMobileDrawer()" class="block px-4 py-3 rounded-xl text-white hover:bg-royal-card font-semibold">Événements</a>
+            <a href="#infos-contact" onclick="toggleMobileDrawer()" class="block px-4 py-3 rounded-xl text-white hover:bg-royal-card font-semibold">Infos & Contact</a>
+            <div class="pt-2 border-t border-white/10">
+                <button type="button" onclick="toggleMobileDrawer(); openLoginModal()" class="w-full py-3 px-4 rounded-xl bg-royal-card text-cyanElec-bright text-sm font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="user-circle" class="w-4 h-4"></i>
+                    <span>Connexion espace membre</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barre collante Mobile (Sticky Bottom Bar) -->
+    <div class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-navyDeep/95 backdrop-blur-md border-t border-cyanElec/35 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+        <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-cyanElec-bright">Ouvert 7j/7 · 8h – 23h</span>
+            <span class="font-display font-black text-lg text-white">Dès <span class="text-gold">95 $ / h</span></span>
+        </div>
+        <button type="button" onclick="openBookingModal()" class="bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase tracking-wide text-sm px-4 py-3 rounded-xl btn-cyan-glow flex items-center gap-1.5 cursor-pointer">
+            <span>Voir les créneaux disponibles</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+        </button>
+    </div>
+
+    <!-- ==================== 2. SECTION HÉRO + BARRE DE RECHERCHE RAPIDE ==================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 stadium-glow grid-overlay overflow-hidden">
+        <!-- Visuel architectural SVG d'un terrain 5v5 illuminé par projecteurs LED -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-end opacity-40 lg:opacity-60 overflow-hidden">
+            <svg viewBox="0 0 880 580" class="w-full max-w-4xl translate-x-10 lg:translate-x-16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="turfSurface" x1="0" y1="0" x2="880" y2="580" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0D3B8E" stop-opacity="0.55"/>
+                        <stop offset="50%" stop-color="#00A8FF" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#061024" stop-opacity="0.05"/>
+                    </linearGradient>
+                    <radialGradient id="ledBeam" cx="50%" cy="0%" r="75%">
+                        <stop offset="0%" stop-color="#29C5FF" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#061024" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="neonLine" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                    </filter>
+                </defs>
+
+                <!-- Faisceaux de projecteurs LED -->
+                <polygon points="180,0 440,0 590,520 50,520" fill="url(#ledBeam)"/>
+                <polygon points="560,0 820,0 880,520 430,520" fill="url(#ledBeam)"/>
+
+                <!-- Terrain 5v5 isométrique -->
+                <g transform="skewX(-15) translate(115, 45)" filter="url(#neonLine)">
+                    <rect x="40" y="40" width="700" height="430" rx="22" fill="url(#turfSurface)" stroke="#29C5FF" stroke-width="2.5"/>
+                    <!-- Ligne médiane & rond central -->
+                    <line x1="390" y1="40" x2="390" y2="470" stroke="#29C5FF" stroke-width="2"/>
+                    <circle cx="390" cy="255" r="68" stroke="#29C5FF" stroke-width="2"/>
+                    <circle cx="390" cy="255" r="6" fill="#FACC15"/>
+                    <!-- Surface de réparation gauche -->
+                    <path d="M40 145 H160 C182 145 182 365 160 365 H40" stroke="#29C5FF" stroke-width="2"/>
+                    <circle cx="122" cy="255" r="4.5" fill="#FACC15"/>
+                    <!-- Surface de réparation droite -->
+                    <path d="M740 145 H620 C598 145 598 365 620 365 H740" stroke="#29C5FF" stroke-width="2"/>
+                    <circle cx="658" cy="255" r="4.5" fill="#FACC15"/>
+                    <!-- Cages de but 5v5 -->
+                    <rect x="18" y="212" width="22" height="86" rx="4" stroke="#FACC15" stroke-width="2.5"/>
+                    <rect x="740" y="212" width="22" height="86" rx="4" stroke="#FACC15" stroke-width="2.5"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <!-- Badge de localisation & statut -->
+                <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-royal-card/90 border border-cyanElec/40 text-xs sm:text-sm font-semibold text-white mb-6 shadow-lg">
+                    <span class="px-2.5 py-0.5 rounded-full bg-gold text-navyDeep font-display font-black uppercase tracking-wider text-xs">
+                        Complexe Intérieur
+                    </span>
+                    <span>835, rue Saint-Jacques · Saint-Jean-sur-Richelieu</span>
+                </div>
+
+                <!-- H1 exact demandé -->
+                <h1 class="font-display font-black italic uppercase text-4xl sm:text-6xl lg:text-[64px] text-white tracking-tight leading-[1.03] mb-5">
+                    Votre terrain de soccer intérieur <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanElec-bright via-cyanElec to-sky-300">5v5</span> à Saint-Jean-sur-Richelieu
+                </h1>
+
+                <!-- Sous-titre exact demandé -->
+                <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+                    Gazon synthétique 5G dernière génération, éclairage LED et réservation en ligne en moins de 60 secondes. Ouvert 7j/7 de 8 h à 23 h.
+                </p>
+
+                <!-- Barre de recherche rapide d'accès immédiat aux disponibilités -->
+                <div class="bg-navyMid/95 backdrop-blur-md border border-cyanElec/40 p-3.5 sm:p-4 rounded-2xl shadow-2xl mb-8">
+                    <form onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+                        <!-- Sélecteur de Date -->
+                        <div class="sm:col-span-4 bg-navyDeep border border-royal-light/60 rounded-xl px-4 py-2.5 focus-within:border-cyanElec-bright transition-colors">
+                            <label for="qs-date" class="block text-[11px] uppercase tracking-wider text-cyanElec-bright font-bold mb-0.5">Date souhaitée</label>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-gold shrink-0"></i>
+                                <select id="qs-date" class="w-full bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer">
+                                    <option value="0" class="bg-navyMid text-white">Aujourd'hui (Sam. 12 déc.)</option>
+                                    <option value="1" class="bg-navyMid text-white">Demain (Dim. 13 déc.)</option>
+                                    <option value="2" class="bg-navyMid text-white">Lundi 14 déc.</option>
+                                    <option value="3" class="bg-navyMid text-white">Mardi 15 déc.</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sélecteur de Période -->
+                        <div class="sm:col-span-4 bg-navyDeep border border-royal-light/60 rounded-xl px-4 py-2.5 focus-within:border-cyanElec-bright transition-colors">
+                            <label for="qs-period" class="block text-[11px] uppercase tracking-wider text-cyanElec-bright font-bold mb-0.5">Créneau horaire</label>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-gold shrink-0"></i>
+                                <select id="qs-period" class="w-full bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer">
+                                    <option value="all" class="bg-navyMid text-white">Toute la journée (8h – 23h)</option>
+                                    <option value="morning" class="bg-navyMid text-white">Matin (8h – 12h)</option>
+                                    <option value="afternoon" class="bg-navyMid text-white">Après-midi (12h – 17h)</option>
+                                    <option value="evening" selected class="bg-navyMid text-white">Soirée (17h – 23h)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Bouton Vérifier les disponibilités -->
+                        <div class="sm:col-span-4">
+                            <button type="submit" class="w-full h-full min-h-[54px] bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase tracking-wide text-base px-5 py-3 rounded-xl btn-cyan-glow flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Vérifier les disponibilités</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 3 Pilules de réassurance -->
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-white">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-card/80 border border-cyanElec/25">
+                        <i data-lucide="layers" class="w-4 h-4 text-cyanElec-bright"></i>
+                        <span>Gazon synthétique 5G</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-card/80 border border-cyanElec/25">
+                        <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
+                        <span>Ouvert 7j/7 (8h – 23h)</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-royal-card/80 border border-cyanElec/25">
+                        <i data-lucide="car" class="w-4 h-4 text-cyanElec-bright"></i>
+                        <span>Stationnement gratuit sur place</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. TERRAINS & TARIFS (CLAIRS, TRANSPARENTS, ZÉRO VIDE) ==================== -->
+    <section id="terrains-tarifs" class="py-16 lg:py-24 bg-navyDeep border-t border-cyanElec/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-gold font-display font-extrabold uppercase tracking-widest text-sm">Des prix clairs, sans surprise</span>
+                <h2 class="font-display font-black italic uppercase text-3xl sm:text-5xl text-white mt-1">
+                    Nos terrains & tarifs horaires
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Colonne Gauche (5 cols) : Fiche Technique Terrain 5v5 -->
+                <div class="lg:col-span-5 bg-royal-card border border-cyanElec/30 rounded-3xl overflow-hidden shadow-2xl">
+                    <!-- En-tête graphique du terrain -->
+                    <div class="relative h-56 bg-gradient-to-br from-royal via-navyMid to-navyDeep p-6 flex flex-col justify-between overflow-hidden">
+                        <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 400 220" fill="none">
+                            <rect x="18" y="18" width="364" height="184" rx="14" stroke="#29C5FF" stroke-width="2.5"/>
+                            <line x1="200" y1="18" x2="200" y2="202" stroke="#29C5FF" stroke-width="1.5"/>
+                            <circle cx="200" cy="110" r="34" stroke="#29C5FF" stroke-width="1.5"/>
+                            <rect x="18" y="65" width="46" height="90" stroke="#29C5FF" stroke-width="1.5"/>
+                            <rect x="336" y="65" width="46" height="90" stroke="#29C5FF" stroke-width="1.5"/>
+                        </svg>
+
+                        <div class="relative flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-navyDeep/90 text-cyanElec-bright text-xs font-bold border border-cyanElec/40">
+                                Terrain #1 · Intérieur climatisé
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-gold text-navyDeep font-display font-black uppercase text-xs">
+                                Gazon 5G
+                            </span>
+                        </div>
+
+                        <div class="relative">
+                            <h3 class="font-display font-black italic uppercase text-2xl sm:text-3xl text-white">
+                                Terrain 5v5 — Gazon Synthétique 5G
+                            </h3>
+                            <p class="text-xs sm:text-sm text-cyanElec-bright font-medium mt-0.5">
+                                Filets intégrés anti-sortie · Jeu rapide et continu
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Détails techniques -->
+                    <div class="p-6 sm:p-7 space-y-5">
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="bg-navyDeep/85 border border-cyanElec/20 p-3.5 rounded-2xl">
+                                <span class="text-xs text-cyanElec-bright font-semibold block">Dimensions</span>
+                                <span class="font-display font-black text-xl text-white">30 m × 18 m</span>
+                            </div>
+                            <div class="bg-navyDeep/85 border border-cyanElec/20 p-3.5 rounded-2xl">
+                                <span class="text-xs text-cyanElec-bright font-semibold block">Format idéal</span>
+                                <span class="font-display font-black text-xl text-white">10 à 12 joueurs</span>
+                            </div>
+                            <div class="bg-navyDeep/85 border border-cyanElec/20 p-3.5 rounded-2xl">
+                                <span class="text-xs text-cyanElec-bright font-semibold block">Éclairage</span>
+                                <span class="font-display font-bold text-base text-white">LED Pro Stade</span>
+                            </div>
+                            <div class="bg-navyDeep/85 border border-cyanElec/20 p-3.5 rounded-2xl">
+                                <span class="text-xs text-cyanElec-bright font-semibold block">Installations</span>
+                                <span class="font-display font-bold text-base text-white">Vestiaires & douches</span>
+                            </div>
+                        </div>
+
+                        <!-- Badge sécurité chaussures obligatoire -->
+                        <div class="bg-gold/12 border border-gold/45 rounded-2xl p-4 flex items-start gap-3">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                            <div class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                                <strong class="text-gold font-bold block mb-0.5">Équipement obligatoire :</strong>
+                                Souliers <em>turf</em> ou espadrilles propres obligatoires — aucun crampon moulé/métallique.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite (7 cols) : 3 Cartes de Tarifs Clairs -->
+                <div class="lg:col-span-7 space-y-4">
+                    
+                    <!-- Carte Tarif 1 : Heures creuses -->
+                    <div class="bg-royal-card hover:bg-royal/60 border border-cyanElec/25 rounded-2xl p-6 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                                <h3 class="font-display font-black italic uppercase text-2xl text-white">Heures creuses</h3>
+                                <span class="px-2.5 py-0.5 rounded-md bg-navyDeep text-cyanElec-bright text-xs font-bold border border-cyanElec/30">
+                                    Lun – Ven · 8 h – 17 h
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-300">
+                                Parfait pour les matchs sur l'heure du dîner, entraînements individuels ou groupes étudiants.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                            <div class="text-left sm:text-right">
+                                <span class="font-display font-black text-3xl sm:text-4xl text-gold">95 $</span>
+                                <span class="text-xs text-slate-300 block">/ heure + tx</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal({ period: 'afternoon', dayIndex: 2 })" class="px-4 py-2.5 rounded-xl bg-cyanElec/15 hover:bg-cyanElec text-cyanElec-bright hover:text-navyDeep border border-cyanElec/40 font-display font-bold uppercase text-sm transition-colors cursor-pointer">
+                                Réserver ce tarif
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Carte Tarif 2 : Heures de pointe (Populaire) -->
+                    <div class="relative bg-gradient-to-r from-royal to-royal-card border-2 border-cyanElec-bright rounded-2xl p-6 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-gold text-navyDeep font-display font-black uppercase tracking-wider text-xs shadow">
+                            Populaire
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1.5 mt-1">
+                                <h3 class="font-display font-black italic uppercase text-2xl text-white">Heures de pointe</h3>
+                                <span class="px-2.5 py-0.5 rounded-md bg-navyDeep/80 text-cyanElec-bright text-xs font-bold border border-cyanElec/40">
+                                    Soirs dès 17 h & Week-ends
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-100">
+                                Revient à seulement <strong class="text-gold">13,50 $ / joueur</strong> pour un match intense à 10 joueurs.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/15">
+                            <div class="text-left sm:text-right">
+                                <span class="font-display font-black text-3xl sm:text-4xl text-gold">135 $</span>
+                                <span class="text-xs text-slate-200 block">/ heure + tx</span>
+                            </div>
+                            <button type="button" onclick="openBookingModal({ period: 'evening', dayIndex: 0 })" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-navyDeep font-display font-black italic uppercase text-sm btn-gold-glow cursor-pointer">
+                                Réserver ce tarif
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Carte Tarif 3 : Carte 10 Matchs -->
+                    <div class="bg-royal-card hover:bg-royal/60 border border-cyanElec/25 rounded-2xl p-6 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                                <h3 class="font-display font-black italic uppercase text-2xl text-white">Carte 10 Matchs</h3>
+                                <span class="px-2.5 py-0.5 rounded-md bg-gold/20 text-gold text-xs font-extrabold">
+                                    Économisez 15 % · Valide toute l'année
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-300">
+                                10 heures prépayées utilisables en soirée ou week-end (114,50 $/h) avec priorité de réservation.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                            <div class="text-left sm:text-right">
+                                <span class="font-display font-black text-3xl sm:text-4xl text-gold">1 145 $</span>
+                                <span class="text-xs text-slate-300 block">forfait 10 h + tx</span>
+                            </div>
+                            <button type="button" onclick="openQuoteModal('Carte 10 Matchs (1 145 $)')" class="px-4 py-2.5 rounded-xl bg-cyanElec/15 hover:bg-cyanElec text-cyanElec-bright hover:text-navyDeep border border-cyanElec/40 font-display font-bold uppercase text-sm transition-colors cursor-pointer">
+                                Réserver ce tarif
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-400 pl-1">
+                        * Éclairage LED, vestiaires, douches, prêt de ballons/dossards et stationnement inclus dans tous les tarifs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ACADÉMIE SOCCER CITY FIVE (JEUNESSE 5–13 ANS) ==================== -->
+    <section id="academie" class="py-16 lg:py-24 bg-navyMid/70 border-t border-cyanElec/20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold font-display font-black uppercase tracking-wider text-xs mb-3">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        Inscriptions ouvertes · Programme 8 semaines
+                    </div>
+                    <h2 class="font-display font-black italic uppercase text-3xl sm:text-5xl text-white">
+                        Académie <span class="text-cyanElec-bright">Soccer City Five</span>
+                    </h2>
+                    <p class="text-slate-200 mt-3 text-sm sm:text-base leading-relaxed">
+                        Développement technique, jeux ludiques & éducatifs et amélioration des compétences dans un environnement 5v5 intérieur sécurisé et encadré.
+                    </p>
+                </div>
+
+                <!-- Sélecteur d'onglets interactif par groupe d'âge -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-navyDeep border border-cyanElec/30 self-start">
+                    <button type="button" onclick="filterAcademyTab('all')" id="acad-tab-all" class="acad-tab px-4 py-2 rounded-xl font-display font-bold uppercase text-xs sm:text-sm bg-cyanElec text-navyDeep transition-all cursor-pointer">
+                        Tous les groupes
+                    </button>
+                    <button type="button" onclick="filterAcademyTab('5-7')" id="acad-tab-5-7" class="acad-tab px-4 py-2 rounded-xl font-display font-bold uppercase text-xs sm:text-sm text-slate-300 hover:text-white transition-all cursor-pointer">
+                        5–7 ans
+                    </button>
+                    <button type="button" onclick="filterAcademyTab('8-10')" id="acad-tab-8-10" class="acad-tab px-4 py-2 rounded-xl font-display font-bold uppercase text-xs sm:text-sm text-slate-300 hover:text-white transition-all cursor-pointer">
+                        8–10 ans
+                    </button>
+                    <button type="button" onclick="filterAcademyTab('11-13')" id="acad-tab-11-13" class="acad-tab px-4 py-2 rounded-xl font-display font-bold uppercase text-xs sm:text-sm text-slate-300 hover:text-white transition-all cursor-pointer">
+                        11–13 ans
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Cartes Groupes d'Âge -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Groupe 5–7 ans -->
+                <div data-age="5-7" class="acad-card bg-royal-card border border-cyanElec/30 rounded-3xl p-7 flex flex-col justify-between shadow-xl hover:border-cyanElec-bright transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="px-3.5 py-1 rounded-xl bg-cyanElec text-navyDeep font-display font-black italic uppercase text-base">
+                                5–7 ans (Initiation)
+                            </span>
+                            <span class="text-xs font-bold text-cyanElec-bright bg-navyDeep px-3 py-1 rounded-lg border border-cyanElec/25">
+                                Séance 60 min
+                            </span>
+                        </div>
+
+                        <div class="mb-5 pb-5 border-b border-white/10">
+                            <span class="font-display font-black text-4xl text-gold">230 $</span>
+                            <span class="text-sm text-slate-300 font-medium"> / session (8 semaines)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyanElec-bright shrink-0 mt-0.5"></i>
+                                <span><strong>Motricité & coordination :</strong> équilibre, déplacements et aisance avec le ballon</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyanElec-bright shrink-0 mt-0.5"></i>
+                                <span><strong>Conduite de balle :</strong> changements de direction et maîtrise dans l'espace</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyanElec-bright shrink-0 mt-0.5"></i>
+                                <span><strong>Jeux ludiques & éducatifs :</strong> mini-matchs 3v3 / 4v4 axés sur le plaisir</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openAcademyModal('5–7 ans (Initiation) — 230 $ / session')" class="w-full py-3.5 px-5 rounded-xl bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase text-sm btn-cyan-glow flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Réserver une séance d'essai / Inscrire</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Groupe 8–10 ans -->
+                <div data-age="8-10" class="acad-card bg-royal-card border-2 border-cyanElec-bright rounded-3xl p-7 flex flex-col justify-between shadow-2xl relative">
+                    <div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-gold text-navyDeep font-display font-black uppercase text-xs">
+                        Très demandé
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="px-3.5 py-1 rounded-xl bg-cyanElec text-navyDeep font-display font-black italic uppercase text-base">
+                                8–10 ans (Développement)
+                            </span>
+                            <span class="text-xs font-bold text-cyanElec-bright bg-navyDeep px-3 py-1 rounded-lg border border-cyanElec/25">
+                                Séance 75 min
+                            </span>
+                        </div>
+
+                        <div class="mb-5 pb-5 border-b border-white/10">
+                            <span class="font-display font-black text-4xl text-gold">460 $</span>
+                            <span class="text-sm text-slate-300 font-medium"> / session (8 semaines)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                                <span><strong>Contrôle orienté :</strong> première touche efficace pour éliminer la pression</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                                <span><strong>Passes courtes & jeu à 2 :</strong> précision, une-deux et déplacements</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                                <span><strong>Duels 1v1 offensifs :</strong> feintes de corps et finition en match 5v5</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openAcademyModal('8–10 ans (Développement) — 460 $ / session')" class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-hover text-navyDeep font-display font-black italic uppercase text-sm btn-gold-glow flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Réserver une séance d'essai / Inscrire</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Groupe 11–13 ans -->
+                <div data-age="11-13" class="acad-card bg-royal-card border border-cyanElec/30 rounded-3xl p-7 flex flex-col justify-between shadow-xl hover:border-cyanElec-bright transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="px-3.5 py-1 rounded-xl bg-cyanElec text-navyDeep font-display font-black italic uppercase text-base">
+                                11–13 ans (Perfectionnement)
+                            </span>
+                            <span class="text-xs font-bold text-cyanElec-bright bg-navyDeep px-3 py-1 rounded-lg border border-cyanElec/25">
+                                Séance 75 min
+                            </span>
+                        </div>
+
+                        <div class="mb-5 pb-5 border-b border-white/10">
+                            <span class="font-display font-black text-4xl text-gold">460 $</span>
+                            <span class="text-sm text-slate-300 font-medium"> / session (8 semaines)</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-200 mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyanElec-bright shrink-0 mt-0.5"></i>
+                                <span><strong>Vitesse d'exécution :</strong> prise d'information avant réception et jeu en 1–2 touches</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyanElec-bright shrink-0 mt-0.5"></i>
+                                <span><strong>Pressing & cadrage :</strong> fermeture des angles et récupération haute</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyanElec-bright shrink-0 mt-0.5"></i>
+                                <span><strong>Transitions rapides 5v5 :</strong> contre-attaques éclair et repli collectif</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openAcademyModal('11–13 ans (Perfectionnement) — 460 $ / session')" class="w-full py-3.5 px-5 rounded-xl bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase text-sm btn-cyan-glow flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Réserver une séance d'essai / Inscrire</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ÉVÉNEMENTS & FORMULES CLÉ EN MAIN ==================== -->
+    <section id="evenements" class="py-16 lg:py-24 bg-navyDeep border-t border-cyanElec/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold font-display font-extrabold uppercase tracking-widest text-sm">Formules de groupe</span>
+                <h2 class="font-display font-black italic uppercase text-3xl sm:text-5xl text-white mt-1">
+                    Événements & Privatisations
+                </h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                    Privatisez notre complexe intérieur pour célébrer un anniversaire mémorable ou rassembler votre équipe autour d'un tournoi clé en main.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Carte A : Fêtes d'anniversaire -->
+                <div class="bg-royal-card border border-cyanElec/25 rounded-3xl p-7 sm:p-9 flex flex-col justify-between hover:border-cyanElec-bright transition-all shadow-xl">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-royal text-gold border border-gold/35 flex items-center justify-center mb-6">
+                            <i data-lucide="cake" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-black italic uppercase text-2xl sm:text-3xl text-white mb-3">
+                            Fêtes d'anniversaire
+                        </h3>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+                            Offrez une fête sportive clé en main : 1 h à 2 h de jeu sur terrain privé, accès à notre espace détente réservé pour le gâteau et animation disponible sur demande.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i>
+                                Terrain 5v5 privé pour tous les invités
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i>
+                                Ballons, dossards et mini-buts fournis
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i>
+                                Espace lounge dédié avec vue sur le terrain
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openQuoteModal('Fête d\'anniversaire Soccer City Five')" class="w-full py-3.5 px-6 rounded-xl bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase text-base btn-cyan-glow flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Demander une soumission fête</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                    </button>
+                </div>
+
+                <!-- Carte B : Tournois & Entreprises -->
+                <div class="bg-royal-card border border-cyanElec/25 rounded-3xl p-7 sm:p-9 flex flex-col justify-between hover:border-cyanElec-bright transition-all shadow-xl">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-royal text-cyanElec-bright border border-cyanElec/35 flex items-center justify-center mb-6">
+                            <i data-lucide="trophy" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-black italic uppercase text-2xl sm:text-3xl text-white mb-3">
+                            Tournois & Entreprises (Team Building)
+                        </h3>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+                            Consolidations d'équipe, ligues corporatives ou tournois amicaux entre collègues avec calendrier de matchs, arbitrage et facturation simplifiée.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-200 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cyanElec-bright shrink-0"></i>
+                                Organisation du format tournoi (3 à 6 équipes)
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cyanElec-bright shrink-0"></i>
+                                Arbitre certifié et tableau des scores sur place
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cyanElec-bright shrink-0"></i>
+                                Facture corporative conforme TPS / TVQ
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="openQuoteModal('Tournoi / Événement Entreprise')" class="w-full py-3.5 px-6 rounded-xl bg-gold hover:bg-gold-hover text-navyDeep font-display font-black italic uppercase text-base btn-gold-glow flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Organiser un événement</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TOUT EST INCLUS (GRILLE 6 ICÔNES) ==================== -->
+    <section class="py-16 lg:py-20 bg-navyMid/50 border-t border-cyanElec/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-cyanElec-bright font-display font-extrabold uppercase tracking-widest text-sm">Confort & Services</span>
+                <h2 class="font-display font-black italic uppercase text-3xl sm:text-4xl text-white mt-1">
+                    Tout est inclus dans votre réservation
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                <div class="bg-royal-card border border-cyanElec/20 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal text-cyanElec-bright flex items-center justify-center shrink-0">
+                        <i data-lucide="shower-head" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-lg text-white">Vestiaires & douches</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Installations propres et modernes accessibles avant et après votre match.</p>
+                    </div>
+                </div>
+
+                <div class="bg-royal-card border border-cyanElec/20 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal text-gold flex items-center justify-center shrink-0">
+                        <i data-lucide="parking-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-lg text-white">Stationnement gratuit</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Grand stationnement juste devant l'entrée au 835, rue Saint-Jacques.</p>
+                    </div>
+                </div>
+
+                <div class="bg-royal-card border border-cyanElec/20 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal text-cyanElec-bright flex items-center justify-center shrink-0">
+                        <i data-lucide="sun" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-lg text-white">Éclairage LED</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Luminosité haute performance sur toute la surface synthétique.</p>
+                    </div>
+                </div>
+
+                <div class="bg-royal-card border border-cyanElec/20 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal text-gold flex items-center justify-center shrink-0">
+                        <i data-lucide="shirt" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-lg text-white">Prêt de ballons & dossards</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Dossards propres (2 couleurs) et ballons fournis gratuitement.</p>
+                    </div>
+                </div>
+
+                <div class="bg-royal-card border border-cyanElec/20 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal text-cyanElec-bright flex items-center justify-center shrink-0">
+                        <i data-lucide="wifi" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-lg text-white">Wi-Fi gratuit</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Connexion rapide disponible dans tout le complexe.</p>
+                    </div>
+                </div>
+
+                <div class="bg-royal-card border border-cyanElec/20 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal text-gold flex items-center justify-center shrink-0">
+                        <i data-lucide="armchair" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold uppercase text-lg text-white">Espace détente</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Zone conviviale pour les spectateurs, parents et groupes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. PREUVE SOCIALE (AVIS GOOGLE) + FAQ ACCORDÉON ==================== -->
+    <section class="py-16 lg:py-24 bg-navyDeep border-t border-cyanElec/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Avis Google 4.9 / 5 -->
+            <div class="mb-20">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-extrabold mb-3">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-gold text-gold"></i>
+                            <span>4,9 / 5 sur Google · Avis vérifiés</span>
+                        </div>
+                        <h2 class="font-display font-black italic uppercase text-3xl sm:text-4xl text-white">
+                            Ce que disent nos joueurs & parents
+                        </h2>
+                    </div>
+                    <a href="#infos-contact" class="text-sm font-bold text-cyanElec-bright hover:underline inline-flex items-center gap-1.5">
+                        <span>Laisser un avis</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-royal-card border border-cyanElec/20 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            </div>
+                            <p class="text-slate-200 text-sm leading-relaxed mb-6">
+                                « Super terrain 5v5 intérieur à Saint-Jean ! La surface synthétique 5G est top, aucun arrêt de jeu grâce aux filets et la réservation en ligne est ultra rapide. »
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-9 h-9 rounded-full bg-royal text-cyanElec-bright font-display font-black text-base flex items-center justify-center border border-cyanElec/40">AL</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Alexandre Lemieux</p>
+                                <p class="text-xs text-slate-400">Capitaine · Saint-Jean-sur-Richelieu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-royal-card border border-cyanElec/20 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            </div>
+                            <p class="text-slate-200 text-sm leading-relaxed mb-6">
+                                « Mon fils de 9 ans adore l'Académie Soccer City Five ! Les éducateurs sont patients, dynamiques et il touche tellement plus au ballon qu'en grand terrain. »
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-9 h-9 rounded-full bg-royal text-cyanElec-bright font-display font-black text-base flex items-center justify-center border border-cyanElec/40">MC</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Mélanie Chartrand</p>
+                                <p class="text-xs text-slate-400">Parent Académie · Iberville</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-royal-card border border-cyanElec/20 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            </div>
+                            <p class="text-slate-200 text-sm leading-relaxed mb-6">
+                                « Complexe propre, stationnement gratuit juste devant, vestiaires nickels et super accueil. On y joue toutes les semaines entre collègues de la Rive-Sud. »
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                            <div class="w-9 h-9 rounded-full bg-royal text-cyanElec-bright font-display font-black text-base flex items-center justify-center border border-cyanElec/40">YB</div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Yassine Benali</p>
+                                <p class="text-xs text-slate-400">Joueur régulier · Chambly</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Accordéon (5 questions essentielles) -->
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-gold font-display font-extrabold uppercase tracking-widest text-sm">Questions fréquentes</span>
+                    <h2 class="font-display font-black italic uppercase text-3xl sm:text-4xl text-white mt-1">
+                        Infos pratiques & Règlements
+                    </h2>
+                </div>
+
+                <div class="space-y-3" id="faq-list">
+                    <div class="faq-item open bg-royal-card border border-cyanElec/25 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold uppercase text-lg text-white hover:text-cyanElec-bright transition-colors cursor-pointer">
+                            <span>1. Quels types de chaussures sont autorisés sur le terrain ?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-cyanElec-bright shrink-0 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-inner">
+                                <p class="px-6 pb-5 pt-3 border-t border-white/10 text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Seuls les souliers de soccer synthétique (<strong>turf</strong>) et les espadrilles de sport propres à semelle plate sont acceptés. Les crampons moulés et métalliques sont interdits afin de préserver la qualité du gazon 5G.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-royal-card border border-cyanElec/25 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold uppercase text-lg text-white hover:text-cyanElec-bright transition-colors cursor-pointer">
+                            <span>2. Combien de joueurs peuvent jouer en même temps ?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-cyanElec-bright shrink-0 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-inner">
+                                <p class="px-6 pb-5 pt-3 border-t border-white/10 text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Le terrain (30 m × 18 m) est optimisé pour du <strong>5 contre 5</strong> (10 joueurs), mais convient parfaitement jusqu'à 6 contre 6 (12 joueurs) ou des rotations avec remplaçants.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-royal-card border border-cyanElec/25 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold uppercase text-lg text-white hover:text-cyanElec-bright transition-colors cursor-pointer">
+                            <span>3. Les ballons et les dossards sont-ils fournis ?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-cyanElec-bright shrink-0 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-inner">
+                                <p class="px-6 pb-5 pt-3 border-t border-white/10 text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Oui, des dossards propres (2 couleurs) et des ballons de match adaptés sont mis à votre disposition <strong>gratuitement</strong> à l'accueil sur simple demande.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-royal-card border border-cyanElec/25 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold uppercase text-lg text-white hover:text-cyanElec-bright transition-colors cursor-pointer">
+                            <span>4. Quelle est la politique d'annulation ou de report ?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-cyanElec-bright shrink-0 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-inner">
+                                <p class="px-6 pb-5 pt-3 border-t border-white/10 text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Vous pouvez modifier ou annuler votre réservation sans frais jusqu'à <strong>24 heures avant</strong> le début de votre créneau.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-royal-card border border-cyanElec/25 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold uppercase text-lg text-white hover:text-cyanElec-bright transition-colors cursor-pointer">
+                            <span>5. Y a-t-il un stationnement et des vestiaires sur place ?</span>
+                            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-cyanElec-bright shrink-0 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-body">
+                            <div class="faq-inner">
+                                <p class="px-6 pb-5 pt-3 border-t border-white/10 text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Oui, un stationnement gratuit est disponible juste devant le complexe au <strong>835, rue Saint-Jacques</strong>, et vous avez accès aux vestiaires avec douches inclus dans votre tarif.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT & CARTE INTERACTIVE LOCALE ==================== -->
+    <section id="infos-contact" class="py-16 lg:py-24 bg-navyMid/60 border-t border-cyanElec/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Colonne Gauche : Coordonnées & WhatsApp -->
+                <div class="lg:col-span-5 bg-royal-card border border-cyanElec/30 rounded-3xl p-8 flex flex-col justify-between shadow-2xl">
+                    <div>
+                        <span class="text-gold font-display font-extrabold uppercase tracking-widest text-sm">Nous trouver</span>
+                        <h2 class="font-display font-black italic uppercase text-3xl sm:text-4xl text-white mt-1 mb-6">
+                            Contact & Accès
+                        </h2>
+
+                        <div class="space-y-5 text-sm sm:text-base">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-royal text-cyanElec-bright flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Adresse</p>
+                                    <p class="text-slate-200">835, rue Saint-Jacques<br>Saint-Jean-sur-Richelieu, QC J3B 2N2</p>
+                                    <a href="https://maps.google.com/?q=835+rue+Saint-Jacques+Saint-Jean-sur-Richelieu+QC+J3B+2N2" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-cyanElec-bright hover:underline mt-1">
+                                        <span>Ouvrir dans Google Maps</span>
+                                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-royal text-gold flex items-center justify-center shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Heures d'ouverture</p>
+                                    <p class="text-slate-200">Tous les jours · 8 h – 23 h</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-cyanElec text-navyDeep flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5 stroke-[2.5]"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Téléphone & Courriel</p>
+                                    <a href="tel:+15149659693" class="font-display font-black text-2xl text-white hover:text-gold transition-colors block">
+                                        +1 (514) 965-9693
+                                    </a>
+                                    <a href="mailto:info@soccercity5.com" class="text-sm text-cyanElec-bright hover:underline font-medium">
+                                        info@soccercity5.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-7 mt-7 border-t border-white/10">
+                        <a href="https://wa.me/15149659693?text=Bonjour%20Soccer%20City%20Five%2C%20j%27aimerais%20avoir%20une%20information." target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navyDeep font-display font-black italic uppercase text-base flex items-center justify-center gap-2.5 shadow-lg transition-transform hover:-translate-y-0.5">
+                            <i data-lucide="message-circle" class="w-5 h-5 stroke-[2.5]"></i>
+                            <span>Écrire sur WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Carte stylisée interactive de Saint-Jean-sur-Richelieu -->
+                <div class="lg:col-span-7 bg-royal-card border border-cyanElec/30 rounded-3xl overflow-hidden relative min-h-[340px] flex items-center justify-center shadow-2xl">
+                    <svg viewBox="0 0 800 500" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="500" fill="#061024"/>
+                        <!-- Rivière Richelieu -->
+                        <path d="M685 0 C670 155, 712 310, 675 500 L800 500 L800 0 Z" fill="#0D3B8E" opacity="0.6"/>
+                        <text x="730" y="255" fill="#29C5FF" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" transform="rotate(90 730 255)">RIVIÈRE RICHELIEU</text>
+
+                        <!-- Réseau routier Saint-Jean-sur-Richelieu -->
+                        <g stroke="#132B57" stroke-width="6" stroke-linecap="round">
+                            <path d="M125 0 L215 500" stroke="#1A3C78" stroke-width="10"/>
+                            <path d="M465 0 L495 500" stroke="#18366B" stroke-width="8"/>
+                            <!-- Rue Saint-Jacques mise en valeur -->
+                            <path d="M0 265 L690 248" stroke="#00A8FF" stroke-opacity="0.55" stroke-width="10"/>
+                            <path d="M160 135 L675 125" stroke-width="4"/>
+                            <path d="M185 385 L680 372" stroke-width="4"/>
+                            <path d="M335 55 L350 455" stroke-width="4"/>
+                        </g>
+
+                        <!-- Repères routiers -->
+                        <rect x="148" y="75" width="44" height="22" rx="5" fill="#0D3B8E" stroke="#29C5FF"/>
+                        <text x="170" y="90" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" text-anchor="middle">A-35</text>
+                        <text x="275" y="238" fill="#29C5FF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1">835, RUE SAINT-JACQUES</text>
+
+                        <!-- Halo radar autour du complexe -->
+                        <circle cx="415" cy="255" r="64" fill="#00A8FF" opacity="0.14"/>
+                        <circle cx="415" cy="255" r="32" fill="#29C5FF" opacity="0.26"/>
+                    </svg>
+
+                    <!-- Marqueur interactif -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="pointer-events-auto flex flex-col items-center -mt-6">
+                            <div class="bg-navyDeep/95 backdrop-blur-md border-2 border-cyanElec-bright px-4 py-3 rounded-2xl shadow-2xl mb-2 text-center">
+                                <p class="font-display font-black italic uppercase text-base text-white flex items-center justify-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+                                    <span>Soccer City Five</span>
+                                </p>
+                                <p class="text-xs text-cyanElec-bright font-semibold">835, rue Saint-Jacques · Parking gratuit</p>
+                                <a href="https://maps.google.com/?q=835+rue+Saint-Jacques+Saint-Jean-sur-Richelieu+QC+J3B+2N2" target="_blank" rel="noopener" class="inline-block mt-2 px-3 py-1 rounded-lg bg-gold text-navyDeep font-display font-black uppercase text-xs hover:bg-gold-hover transition-colors">
+                                    Itinéraire GPS →
+                                </a>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gold text-navyDeep flex items-center justify-center shadow-lg border-4 border-navyDeep">
+                                <i data-lucide="map-pin" class="w-5 h-5 stroke-[2.5]"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer class="bg-navyDeep border-t border-cyanElec/20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-cyanElec text-navyDeep font-display font-black italic text-base flex items-center justify-center">5</span>
+                <span class="font-display font-black italic uppercase text-white text-base">Soccer City Five</span>
+                <span class="text-slate-400">· Saint-Jean-sur-Richelieu, QC</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6">
+                <a href="#terrains-tarifs" class="hover:text-cyanElec-bright transition-colors">Terrains & Tarifs</a>
+                <a href="#academie" class="hover:text-cyanElec-bright transition-colors">Académie 5v5</a>
+                <a href="#evenements" class="hover:text-cyanElec-bright transition-colors">Événements</a>
+                <a href="#infos-contact" class="hover:text-cyanElec-bright transition-colors">Contact</a>
+                <span class="text-slate-500">© 2026 Soccer City Five</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 9. TUNNEL DE RÉSERVATION EN 3 ÉTAPES (MODAL INTERACTIF) ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyMid border-2 border-cyanElec/45 rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- En-tête du tunnel -->
+            <div class="px-6 py-4 bg-navyDeep border-b border-cyanElec/25 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-black italic uppercase text-xl sm:text-2xl text-white">Réserver un terrain 5v5</h3>
+                    <p class="text-xs text-cyanElec-bright font-semibold">835, rue Saint-Jacques · Confirmation instantanée</p>
+                </div>
+                <button type="button" onclick="closeBookingModal()" class="p-2 rounded-xl bg-royal-card hover:bg-royal text-white transition-colors cursor-pointer" aria-label="Fermer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Barre d'étapes 1 · 2 · 3 -->
+            <div id="stepper-bar" class="px-6 py-3 bg-royal-card/70 border-b border-cyanElec/15 grid grid-cols-3 gap-2 text-xs font-bold">
+                <div id="step-pill-1" class="flex items-center gap-2 text-cyanElec-bright">
+                    <span class="w-6 h-6 rounded-full bg-cyanElec text-navyDeep font-black flex items-center justify-center">1</span>
+                    <span>Créneau</span>
+                </div>
+                <div id="step-pill-2" class="flex items-center gap-2 text-slate-400">
+                    <span class="w-6 h-6 rounded-full bg-navyDeep text-slate-300 font-bold flex items-center justify-center">2</span>
+                    <span>Options & Infos</span>
+                </div>
+                <div id="step-pill-3" class="flex items-center gap-2 text-slate-400">
+                    <span class="w-6 h-6 rounded-full bg-navyDeep text-slate-300 font-bold flex items-center justify-center">3</span>
+                    <span>Paiement</span>
+                </div>
+            </div>
+
+            <!-- Contenu défilant des étapes -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+                
+                <!-- ÉTAPE 1 : Choix du jour, durée & grille des créneaux -->
+                <div id="step-view-1" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cyanElec-bright font-extrabold mb-2.5">1. Choisissez la date</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="modal-days-grid">
+                            <button type="button" onclick="setBookingDay(0)" data-day="0" class="b-day-btn p-3 rounded-xl border text-left transition-all cursor-pointer">
+                                <span class="block text-xs text-gold font-bold">Aujourd'hui</span>
+                                <span class="font-display font-bold text-base text-white">Sam. 12 déc.</span>
+                            </button>
+                            <button type="button" onclick="setBookingDay(1)" data-day="1" class="b-day-btn p-3 rounded-xl border text-left transition-all cursor-pointer">
+                                <span class="block text-xs text-gold font-bold">Demain</span>
+                                <span class="font-display font-bold text-base text-white">Dim. 13 déc.</span>
+                            </button>
+                            <button type="button" onclick="setBookingDay(2)" data-day="2" class="b-day-btn p-3 rounded-xl border text-left transition-all cursor-pointer">
+                                <span class="block text-xs text-slate-300">Semaine</span>
+                                <span class="font-display font-bold text-base text-white">Lun. 14 déc.</span>
+                            </button>
+                            <button type="button" onclick="setBookingDay(3)" data-day="3" class="b-day-btn p-3 rounded-xl border text-left transition-all cursor-pointer">
+                                <span class="block text-xs text-slate-300">Semaine</span>
+                                <span class="font-display font-bold text-base text-white">Mar. 15 déc.</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cyanElec-bright font-extrabold mb-2.5">2. Durée du match</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="setBookingDuration(1)" data-dur="1" class="b-dur-btn py-2.5 px-3 rounded-xl border font-display font-bold uppercase text-sm transition-all cursor-pointer">
+                                1 h
+                            </button>
+                            <button type="button" onclick="setBookingDuration(1.5)" data-dur="1.5" class="b-dur-btn py-2.5 px-3 rounded-xl border font-display font-bold uppercase text-sm transition-all cursor-pointer">
+                                1 h 30
+                            </button>
+                            <button type="button" onclick="setBookingDuration(2)" data-dur="2" class="b-dur-btn py-2.5 px-3 rounded-xl border font-display font-bold uppercase text-sm transition-all cursor-pointer">
+                                2 h
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <label class="text-xs uppercase tracking-wider text-cyanElec-bright font-extrabold">3. Créneaux en temps réel</label>
+                            <div class="flex items-center gap-3 text-xs text-slate-300">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyanElec"></span> Disponible</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span> Complet</span>
+                            </div>
+                        </div>
+                        <div id="slots-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <!-- Généré dynamiquement -->
+                        </div>
+                        <p id="err-step-1" class="hidden text-xs text-gold font-bold mt-2">Veuillez sélectionner un créneau disponible pour continuer.</p>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 2 : Équipement gratuit & Coordonnées express -->
+                <div id="step-view-2" class="hidden space-y-6">
+                    <div class="bg-navyDeep border border-cyanElec/40 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-cyanElec-bright font-extrabold uppercase">Créneau choisi</span>
+                            <p id="summary-slot-step2" class="font-display font-bold text-lg text-white mt-0.5"></p>
+                        </div>
+                        <button type="button" onclick="jumpToStep(1)" class="text-xs text-gold hover:underline font-bold cursor-pointer">Modifier</button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cyanElec-bright font-extrabold mb-2.5">Équipement gratuit à préparer</label>
+                        <div class="space-y-2.5">
+                            <label class="flex items-center justify-between p-3.5 rounded-xl bg-navyDeep border border-royal-light/50 hover:border-cyanElec cursor-pointer transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="chk-bibs" checked class="w-4 h-4 accent-cyan-400 rounded">
+                                    <div>
+                                        <span class="text-sm font-bold text-white block">Prêt de dossards 2 couleurs</span>
+                                        <span class="text-xs text-slate-400">10 dossards propres prêts à l'accueil</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-black uppercase bg-gold text-navyDeep px-2.5 py-1 rounded-md">Gratuit</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 rounded-xl bg-navyDeep border border-royal-light/50 hover:border-cyanElec cursor-pointer transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="chk-ball" class="w-4 h-4 accent-cyan-400 rounded">
+                                    <div>
+                                        <span class="text-sm font-bold text-white block">Prêt d'un ballon de match</span>
+                                        <span class="text-xs text-slate-400">Ballon 5v5 prêt à jouer</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-black uppercase bg-gold text-navyDeep px-2.5 py-1 rounded-md">Gratuit</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <label class="block text-xs uppercase tracking-wider text-cyanElec-bright font-extrabold">Coordonnées express (aucun compte requis)</label>
+                        <div>
+                            <label for="inp-name" class="block text-xs text-slate-200 mb-1">Prénom & nom *</label>
+                            <input type="text" id="inp-name" placeholder="Ex. Gabriel Roy" class="w-full px-4 py-3 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="inp-phone" class="block text-xs text-slate-200 mb-1">Cellulaire pour SMS *</label>
+                                <input type="tel" id="inp-phone" placeholder="(514) 555-0192" class="w-full px-4 py-3 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                            </div>
+                            <div>
+                                <label for="inp-email" class="block text-xs text-slate-200 mb-1">Courriel *</label>
+                                <input type="email" id="inp-email" placeholder="gabriel@exemple.com" class="w-full px-4 py-3 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                            </div>
+                        </div>
+                        <p id="err-step-2" class="hidden text-xs text-gold font-bold">Veuillez renseigner votre nom, cellulaire et courriel valides.</p>
+                    </div>
+                </div>
+
+                <!-- ÉTAPE 3 : Récapitulatif & Taxes Québec (TPS 5% + TVQ 9,975%) -->
+                <div id="step-view-3" class="hidden space-y-5">
+                    <div class="bg-navyDeep border border-cyanElec/35 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-start justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-xs text-cyanElec-bright font-extrabold uppercase">Récapitulatif de réservation</span>
+                                <h4 id="sum-date-time" class="font-display font-bold text-xl text-white mt-0.5"></h4>
+                                <p class="text-xs text-slate-300">Terrain 5v5 · 835, rue Saint-Jacques, Saint-Jean-sur-Richelieu</p>
+                            </div>
+                            <span id="sum-dur-badge" class="px-2.5 py-1 rounded-lg bg-royal text-white text-xs font-extrabold"></span>
+                        </div>
+
+                        <div class="text-xs text-slate-200 space-y-1">
+                            <p><span class="text-slate-400">Capitaine / Responsable :</span> <strong id="sum-cust" class="text-white"></strong></p>
+                            <p><span class="text-slate-400">Options incluses :</span> <span id="sum-opts"></span></p>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 space-y-1.5 text-sm">
+                            <div class="flex justify-between text-slate-200">
+                                <span>Sous-total location terrain</span>
+                                <span id="val-sub" class="font-bold text-white"></span>
+                            </div>
+                            <div class="flex justify-between text-slate-400 text-xs">
+                                <span>TPS (5 %)</span>
+                                <span id="val-tps"></span>
+                            </div>
+                            <div class="flex justify-between text-slate-400 text-xs">
+                                <span>TVQ (9,975 %)</span>
+                                <span id="val-tvq"></span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2.5 border-t border-white/10">
+                                <span class="font-display font-bold uppercase text-white text-base">Total TTC</span>
+                                <span id="val-total" class="font-display font-black text-3xl text-gold"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <label class="flex items-start gap-3 p-4 rounded-2xl bg-gold/12 border border-gold/45 cursor-pointer">
+                        <input type="checkbox" id="chk-rules" class="w-4 h-4 mt-0.5 accent-amber-400 rounded shrink-0">
+                        <span class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                            J'ai pris connaissance du règlement : <strong class="text-gold">souliers turf ou espadrilles propres obligatoires</strong> (aucun crampon moulé ou métallique).
+                        </span>
+                    </label>
+                    <p id="err-step-3" class="hidden text-xs text-gold font-bold">Veuillez cocher l'acceptation du règlement des chaussures.</p>
+                </div>
+
+                <!-- ÉCRAN DE CONFIRMATION INSTANTANÉE -->
+                <div id="step-view-4" class="hidden text-center py-4 space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-cyanElec/20 text-cyanElec-bright flex items-center justify-center mx-auto border-2 border-cyanElec">
+                        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-gold text-navyDeep font-display font-black uppercase text-xs">Confirmation #SC5-9041</span>
+                        <h4 class="font-display font-black italic uppercase text-3xl text-white mt-3">Votre terrain est réservé !</h4>
+                        <p id="confirm-msg" class="text-sm text-slate-200 mt-2 max-w-md mx-auto"></p>
+                    </div>
+
+                    <div class="bg-navyDeep border border-cyanElec/35 rounded-2xl p-4 max-w-md mx-auto text-left space-y-3">
+                        <p class="text-xs font-bold text-white flex items-center gap-2">
+                            <i data-lucide="share-2" class="w-4 h-4 text-cyanElec-bright"></i>
+                            <span>Invitation prête à partager à vos joueurs :</span>
+                        </p>
+                        <pre id="wa-invite-box" class="whitespace-pre-wrap bg-navyMid p-3 rounded-xl text-slate-200 font-sans text-xs leading-relaxed border border-white/10"></pre>
+                        <button type="button" onclick="copyTeamInvite()" id="btn-copy-wa" class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navyDeep font-display font-black italic uppercase text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copier l'invitation WhatsApp pour mon équipe</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pied de modal -->
+            <div id="modal-footer" class="px-6 py-4 bg-navyDeep border-t border-cyanElec/25 flex items-center justify-between gap-3">
+                <button type="button" id="btn-back" onclick="prevStep()" class="hidden px-4 py-2.5 rounded-xl bg-royal-card hover:bg-royal text-white font-semibold text-sm cursor-pointer">
+                    ← Retour
+                </button>
+                <div class="ml-auto w-full sm:w-auto">
+                    <button type="button" id="btn-forward" onclick="nextStep()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold hover:bg-gold-hover text-navyDeep font-display font-black italic uppercase text-base btn-gold-glow cursor-pointer">
+                        Continuer →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL INSCRIPTION ACADÉMIE 5V5 ==================== -->
+    <div id="academy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyMid border-2 border-cyanElec/45 rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeAcademyModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-royal-card hover:bg-royal text-white cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-gold font-display font-extrabold uppercase tracking-widest text-xs">Académie Soccer City Five</span>
+            <h3 class="font-display font-black italic uppercase text-2xl sm:text-3xl text-white mt-1 mb-2">Inscription / Séance d'essai</h3>
+            <p id="acad-selected-group" class="text-xs font-bold text-cyanElec-bright bg-navyDeep px-3 py-1.5 rounded-lg inline-block mb-5 border border-cyanElec/30"></p>
+
+            <form onsubmit="submitAcademyForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Nom du parent / responsable *</label>
+                    <input type="text" required placeholder="Ex. Julie Gagnon" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-200 mb-1">Prénom de l'enfant *</label>
+                        <input type="text" required placeholder="Ex. Léo" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-200 mb-1">Âge exact *</label>
+                        <input type="number" min="5" max="13" required placeholder="Ex. 9" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Cellulaire ou courriel *</label>
+                    <input type="text" required placeholder="(514) 555-0144 ou parent@exemple.com" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Option souhaitée</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                        <option>Réserver une séance d'essai gratuite</option>
+                        <option>Inscription complète à la session (8 semaines)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gold hover:bg-gold-hover text-navyDeep font-display font-black italic uppercase text-base btn-gold-glow cursor-pointer">
+                    Confirmer la demande
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DEVIS ÉVÉNEMENT / FORFAIT ==================== -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyMid border-2 border-cyanElec/45 rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeQuoteModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-royal-card hover:bg-royal text-white cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-gold font-display font-extrabold uppercase tracking-widest text-xs">Réponse sous 24 h</span>
+            <h3 class="font-display font-black italic uppercase text-2xl sm:text-3xl text-white mt-1 mb-2">Demande de soumission</h3>
+            <p id="quote-topic" class="text-xs font-bold text-cyanElec-bright bg-navyDeep px-3 py-1.5 rounded-lg inline-block mb-5 border border-cyanElec/30"></p>
+
+            <form onsubmit="submitQuoteForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Votre nom / Entreprise *</label>
+                    <input type="text" required placeholder="Nom complet" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-200 mb-1">Téléphone *</label>
+                        <input type="tel" required placeholder="(514) 555-0100" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-200 mb-1">Date souhaitée</label>
+                        <input type="text" placeholder="Ex. Samedi prochain" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Détails (nombre de joueurs, durée...)</label>
+                    <textarea rows="3" placeholder="Ex. Fête pour 12 enfants, 2h de terrain + espace gâteau..." class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase text-base btn-cyan-glow cursor-pointer">
+                    Envoyer ma demande
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CONNEXION ESPACE MEMBRE ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyMid border-2 border-cyanElec/45 rounded-3xl w-full max-w-sm p-6 sm:p-8 shadow-2xl relative">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-royal-card hover:bg-royal text-white cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-cyanElec-bright font-display font-extrabold uppercase tracking-widest text-xs">Espace Joueur & Parent</span>
+            <h3 class="font-display font-black italic uppercase text-2xl text-white mt-1 mb-5">Connexion</h3>
+
+            <form onsubmit="submitLoginForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Courriel *</label>
+                    <input type="email" required placeholder="votre@courriel.com" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-200 mb-1">Mot de passe *</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-navyDeep border border-royal-light/60 text-white text-sm focus:outline-none focus:border-cyanElec-bright">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-cyanElec hover:bg-cyanElec-bright text-navyDeep font-display font-black italic uppercase text-base btn-cyan-glow cursor-pointer">
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-box" class="fixed top-24 right-4 z-50 hidden max-w-sm bg-royal-card border-2 border-cyanElec text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 text-gold shrink-0"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==================== SCRIPT INTERACTIF COMPLET ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // État du tunnel de réservation
+        const state = {
+            step: 1,
+            dayIndex: 0,
+            period: 'all',
+            duration: 1,
+            slot: null,
+            customer: { name: '', phone: '', email: '' }
+        };
+
+        const daysList = [
+            { label: "Samedi 12 décembre", isWeekend: true },
+            { label: "Dimanche 13 décembre", isWeekend: true },
+            { label: "Lundi 14 décembre", isWeekend: false },
+            { label: "Mardi 15 décembre", isWeekend: false }
+        ];
+
+        const timeSlots = [
+            { time: "09 h 00", hour: 9, fullOn: [0] },
+            { time: "11 h 00", hour: 11, fullOn: [1] },
+            { time: "14 h 00", hour: 14, fullOn: [] },
+            { time: "16 h 00", hour: 16, fullOn: [2] },
+            { time: "18 h 00", hour: 18, fullOn: [0, 3] },
+            { time: "19 h 00", hour: 19, fullOn: [1] },
+            { time: "20 h 00", hour: 20, fullOn: [0] },
+            { time: "21 h 00", hour: 21, fullOn: [] },
+            { time: "22 h 00", hour: 22, fullOn: [] }
+        ];
+
+        function computeHourlyRate(hour, isWeekend) {
+            return (isWeekend || hour >= 17) ? 135 : 95;
+        }
+
+        function toggleMobileDrawer() {
+            document.getElementById('mobile-drawer').classList.toggle('hidden');
+        }
+
+        function toggleFaqItem(btn) {
+            const item = btn.closest('.faq-item');
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+
+        let toastTimer;
+        function notifyToast(text) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = text;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 4200);
+        }
+
+        // Onglets Académie 5v5
+        function filterAcademyTab(ageGroup) {
+            document.querySelectorAll('.acad-tab').forEach(btn => {
+                btn.className = "acad-tab px-4 py-2 rounded-xl font-display font-bold uppercase text-xs sm:text-sm text-slate-300 hover:text-white transition-all cursor-pointer";
+            });
+            const activeTab = document.getElementById(`acad-tab-${ageGroup}`);
+            if (activeTab) {
+                activeTab.className = "acad-tab px-4 py-2 rounded-xl font-display font-bold uppercase text-xs sm:text-sm bg-cyanElec text-navyDeep transition-all cursor-pointer";
+            }
+
+            document.querySelectorAll('.acad-card').forEach(card => {
+                if (ageGroup === 'all' || card.getAttribute('data-age') === ageGroup) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Recherche rapide depuis le Héro
+        function handleQuickSearch(e) {
+            e.preventDefault();
+            const dIdx = parseInt(document.getElementById('qs-date').value, 10);
+            const per = document.getElementById('qs-period').value;
+            openBookingModal({ dayIndex: dIdx, period: per });
+        }
+
+        // Ouverture / Fermeture Tunnel de Réservation
+        function openBookingModal(opts = {}) {
+            state.step = 1;
+            state.slot = null;
+            state.dayIndex = opts.dayIndex !== undefined ? opts.dayIndex : 0;
+            state.period = opts.period || 'all';
+            state.duration = 1;
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            renderBookingModal();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function setBookingDay(idx) {
+            state.dayIndex = idx;
+            state.slot = null;
+            state.period = 'all';
+            renderBookingModal();
+        }
+
+        function setBookingDuration(dur) {
+            state.duration = dur;
+            renderBookingModal();
+        }
+
+        function pickTimeSlot(time, rate) {
+            state.slot = { time, rate };
+            document.getElementById('err-step-1').classList.add('hidden');
+            renderSlots();
+            refreshNextButton();
+        }
+
+        function renderSlots() {
+            const container = document.getElementById('slots-container');
+            const dayObj = daysList[state.dayIndex];
+            container.innerHTML = '';
+
+            timeSlots.forEach(s => {
+                if (state.period === 'morning' && s.hour >= 12) return;
+                if (state.period === 'afternoon' && (s.hour < 12 || s.hour >= 17)) return;
+                if (state.period === 'evening' && s.hour < 17) return;
+
+                const isFull = s.fullOn.includes(state.dayIndex);
+                const hourly = computeHourlyRate(s.hour, dayObj.isWeekend);
+                const price = Math.round(hourly * state.duration);
+                const isSelected = state.slot && state.slot.time === s.time;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                if (isFull) {
+                    btn.disabled = true;
+                    btn.className = "p-3 rounded-xl bg-navyDeep/50 border border-white/5 text-left opacity-45 cursor-not-allowed flex items-center justify-between";
+                    btn.innerHTML = `
+                        <span class="font-display font-bold text-base text-slate-400 line-through">${s.time}</span>
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-white/10 text-slate-400">Complet</span>
+                    `;
+                } else {
+                    btn.onclick = () => pickTimeSlot(s.time, hourly);
+                    btn.className = isSelected
+                        ? "p-3 rounded-xl bg-cyanElec text-navyDeep border-2 border-white text-left shadow-lg cursor-pointer flex items-center justify-between transition-all"
+                        : "p-3 rounded-xl bg-navyDeep hover:bg-royal-card border border-cyanElec/35 hover:border-cyanElec-bright text-left cursor-pointer flex items-center justify-between transition-all";
+                    btn.innerHTML = `
+                        <div>
+                            <span class="font-display font-black text-base ${isSelected ? 'text-navyDeep' : 'text-white'} block">${s.time}</span>
+                            <span class="text-[11px] ${isSelected ? 'text-navyDeep/80 font-bold' : 'text-cyanElec-bright font-semibold'}">Libre</span>
+                        </div>
+                        <span class="font-display font-black text-base ${isSelected ? 'text-navyDeep' : 'text-gold'}">${price} $</span>
+                    `;
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function renderBookingModal() {
+            document.querySelectorAll('.b-day-btn').forEach(btn => {
+                const idx = parseInt(btn.getAttribute('data-day'), 10);
+                btn.className = idx === state.dayIndex
+                    ? "b-day-btn p-3 rounded-xl border-2 border-cyanElec-bright bg-royal-card text-left transition-all cursor-pointer"
+                    : "b-day-btn p-3 rounded-xl border border-royal-light/40 bg-navyDeep hover:border-cyanElec/50 text-left transition-all cursor-pointer";
+            });
+
+            document.querySelectorAll('.b-dur-btn').forEach(btn => {
+                const dur = parseFloat(btn.getAttribute('data-dur'));
+                btn.className = dur === state.duration
+                    ? "b-dur-btn py-2.5 px-3 rounded-xl border-2 border-cyanElec-bright bg-royal-card text-cyanElec-bright font-display font-black uppercase text-sm transition-all cursor-pointer"
+                    : "b-dur-btn py-2.5 px-3 rounded-xl border border-royal-light/40 bg-navyDeep text-slate-200 hover:border-cyanElec/50 font-display font-bold uppercase text-sm transition-all cursor-pointer";
+            });
+
+            renderSlots();
+            syncStepViews();
+        }
+
+        function syncStepViews() {
+            const s = state.step;
+            [1, 2, 3, 4].forEach(num => {
+                document.getElementById(`step-view-${num}`).classList.toggle('hidden', num !== s);
+            });
+
+            const stepper = document.getElementById('stepper-bar');
+            const footer = document.getElementById('modal-footer');
+            if (s === 4) {
+                stepper.classList.add('hidden');
+                footer.classList.add('hidden');
+            } else {
+                stepper.classList.remove('hidden');
+                footer.classList.remove('hidden');
+                [1, 2, 3].forEach(num => {
+                    const pill = document.getElementById(`step-pill-${num}`);
+                    const dot = pill.querySelector('span:first-child');
+                    if (num <= s) {
+                        pill.className = "flex items-center gap-2 text-cyanElec-bright";
+                        dot.className = "w-6 h-6 rounded-full bg-cyanElec text-navyDeep font-black flex items-center justify-center";
+                    } else {
+                        pill.className = "flex items-center gap-2 text-slate-400";
+                        dot.className = "w-6 h-6 rounded-full bg-navyDeep text-slate-300 font-bold flex items-center justify-center";
+                    }
+                });
+            }
+
+            document.getElementById('btn-back').classList.toggle('hidden', s === 1 || s === 4);
+            refreshNextButton();
+        }
+
+        function refreshNextButton() {
+            const btn = document.getElementById('btn-forward');
+            if (state.step === 1) {
+                if (state.slot) {
+                    const sub = state.slot.rate * state.duration;
+                    btn.textContent = `Continuer (${sub} $ + tx) →`;
+                } else {
+                    btn.textContent = "Choisir un créneau →";
+                }
+            } else if (state.step === 2) {
+                btn.textContent = "Voir le récapitulatif →";
+            } else if (state.step === 3) {
+                const sub = state.slot.rate * state.duration;
+                const totalTTC = (sub * 1.14975).toFixed(2).replace('.', ',');
+                btn.textContent = `Confirmer et payer (${totalTTC} $)`;
+            }
+        }
+
+        function jumpToStep(num) {
+            state.step = num;
+            syncStepViews();
+        }
+
+        function prevStep() {
+            if (state.step > 1) {
+                state.step--;
+                syncStepViews();
+            }
+        }
+
+        function nextStep() {
+            if (state.step === 1) {
+                if (!state.slot) {
+                    document.getElementById('err-step-1').classList.remove('hidden');
+                    return;
+                }
+                const dLabel = daysList[state.dayIndex].label;
+                const durLabel = state.duration === 1 ? "1 h" : (state.duration === 1.5 ? "1 h 30" : "2 h");
+                document.getElementById('summary-slot-step2').textContent = `${dLabel} · ${state.slot.time} (${durLabel})`;
+                state.step = 2;
+                syncStepViews();
+            } else if (state.step === 2) {
+                const name = document.getElementById('inp-name').value.trim();
+                const phone = document.getElementById('inp-phone').value.trim();
+                const email = document.getElementById('inp-email').value.trim();
+
+                if (!name || !phone || !email.includes('@')) {
+                    document.getElementById('err-step-2').classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('err-step-2').classList.add('hidden');
+                state.customer = { name, phone, email };
+
+                const dLabel = daysList[state.dayIndex].label;
+                const durLabel = state.duration === 1 ? "1 h" : (state.duration === 1.5 ? "1 h 30" : "2 h");
+                const sub = state.slot.rate * state.duration;
+                const tps = sub * 0.05;
+                const tvq = sub * 0.09975;
+                const total = sub + tps + tvq;
+
+                const fmt = (n) => n.toFixed(2).replace('.', ',') + ' $';
+
+                document.getElementById('sum-date-time').textContent = `${dLabel} à ${state.slot.time}`;
+                document.getElementById('sum-dur-badge').textContent = durLabel;
+                document.getElementById('sum-cust').textContent = `${name} · ${phone}`;
+
+                const opts = [];
+                if (document.getElementById('chk-bibs').checked) opts.push("Dossards 2 couleurs");
+                if (document.getElementById('chk-ball').checked) opts.push("Ballon de match");
+                document.getElementById('sum-opts').textContent = opts.length ? opts.join(' + ') + ' (Gratuit)' : 'Aucune option';
+
+                document.getElementById('val-sub').textContent = fmt(sub);
+                document.getElementById('val-tps').textContent = fmt(tps);
+                document.getElementById('val-tvq').textContent = fmt(tvq);
+                document.getElementById('val-total').textContent = fmt(total);
+
+                state.step = 3;
+                syncStepViews();
+            } else if (state.step === 3) {
+                if (!document.getElementById('chk-rules').checked) {
+                    document.getElementById('err-step-3').classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('err-step-3').classList.add('hidden');
+
+                const dLabel = daysList[state.dayIndex].label;
+                const t = state.slot.time;
+                document.getElementById('confirm-msg').textContent = `Reçu envoyé à ${state.customer.email}. On vous attend le ${dLabel} à ${t} !`;
+
+                document.getElementById('wa-invite-box').textContent =
+`⚽ Match 5v5 réservé à Soccer City Five !
+📅 ${dLabel} à ${t}
+📍 835, rue Saint-Jacques, Saint-Jean-sur-Richelieu
+👟 Rappel : souliers turf ou espadrilles propres obligatoires (aucun crampon moulé).`;
+
+                state.step = 4;
+                syncStepViews();
+            }
+        }
+
+        function copyTeamInvite() {
+            const text = document.getElementById('wa-invite-box').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('btn-copy-wa');
+                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> <span>Invitation copiée !</span>`;
+                lucide.createIcons();
+                notifyToast("Invitation WhatsApp copiée ! Partagez-la dans votre groupe.");
+            } catch (err) {
+                notifyToast("Copie manuelle requise.");
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Modals Académie, Devis & Connexion
+        function openAcademyModal(groupLabel) {
+            document.getElementById('acad-selected-group').textContent = `Groupe : ${groupLabel}`;
+            const m = document.getElementById('academy-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeAcademyModal() {
+            const m = document.getElementById('academy-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function submitAcademyForm(e) {
+            e.preventDefault();
+            closeAcademyModal();
+            notifyToast("Demande d'inscription Académie reçue ! Notre coordonnateur vous contactera sous 24 h.");
+            e.target.reset();
+        }
+
+        function openQuoteModal(topic) {
+            document.getElementById('quote-topic').textContent = `Objet : ${topic}`;
+            const m = document.getElementById('quote-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeQuoteModal() {
+            const m = document.getElementById('quote-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function submitQuoteForm(e) {
+            e.preventDefault();
+            closeQuoteModal();
+            notifyToast("Merci ! Votre demande a bien été envoyée à Soccer City Five.");
+            e.target.reset();
+        }
+
+        function openLoginModal() {
+            const m = document.getElementById('login-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeLoginModal() {
+            const m = document.getElementById('login-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function submitLoginForm(e) {
+            e.preventDefault();
+            closeLoginModal();
+            notifyToast("Connexion réussie à votre espace membre Soccer City Five.");
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
